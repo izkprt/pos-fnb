@@ -198,7 +198,7 @@ Mỗi tab báo cáo có nút **Xuất Excel** → tải file .xlsx
 ## 9. FAQ
 
 **Q: Quên mật khẩu admin?**  
-A: Vào database SQLite → bảng User → đổi password hash (hoặc seed lại database)
+A: Mở database PostgreSQL (`npx prisma studio`) → bảng User → đổi password hash (hoặc seed lại database)
 
 **Q: Máy in không in được?**  
 A: Kiểm tra: (1) Máy in đã bật, (2) Cùng mạng với server (Server mode), (3) Đúng IP & Port, (4) Khổ giấy khớp
@@ -210,7 +210,7 @@ A: Sửa `Intl.NumberFormat("vi-VN")` trong code hoặc thêm config currency tr
 A: Copy `src/i18n/vi.ts` → dịch → đăng ký trong `src/i18n/dictionaries.ts` → thêm vào `index.ts`
 
 **Q: Backup dữ liệu?**  
-A: Copy file `prisma/dev.db` (SQLite). Để an toàn hơn, migrate sang PostgreSQL.
+A: Dump database PostgreSQL: `docker compose exec db sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' > backup.sql`
 
 ---
 

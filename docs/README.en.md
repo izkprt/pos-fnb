@@ -191,7 +191,7 @@ Every report tab has **Export Excel** → downloads .xlsx file
 ## 9. FAQ
 
 **Q: Forgot admin password?**  
-A: Access SQLite database → User table → reset password hash (or re-seed database)
+A: Open the PostgreSQL database (`npx prisma studio`) → User table → reset password hash (or re-seed database)
 
 **Q: Printer not working?**  
 A: Check: (1) Printer is on, (2) Same network as server (Server mode), (3) Correct IP & Port, (4) Paper width matches
@@ -203,7 +203,7 @@ A: Modify `Intl.NumberFormat("vi-VN")` in code or add currency setting to Settin
 A: Copy `src/i18n/vi.ts` → translate values → register in `src/i18n/dictionaries.ts` → add to `index.ts`
 
 **Q: Backup data?**  
-A: Copy `prisma/dev.db` (SQLite file). For production, migrate to PostgreSQL.
+A: Dump the PostgreSQL database: `docker compose exec db sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' > backup.sql`
 
 ---
 

@@ -15,7 +15,7 @@ npx prisma db seed                     # Seed default admin + sample data
 npx prisma studio                      # Browse DB visually
 ```
 
-No test runner is configured yet. The project needs unit/E2E tests (see README contributing section).
+Unit tests run on Vitest: `npx vitest run`, or `npm run test:coverage` for the 80% gates. Integration tests (`npm run test:integration:db`) need a seeded PostgreSQL.
 
 ## Environment
 
@@ -43,7 +43,7 @@ API routes are minimal: `api/auth/[...nextauth]`, `api/render-print`, `api/repor
 
 ### Data layer
 
-**Database**: PostgreSQL via Prisma (`@prisma/adapter-pg`). Schema has 40+ models in `prisma/schema.prisma`. The README says SQLite but the actual stack uses PostgreSQL.
+**Database**: PostgreSQL via Prisma (`@prisma/adapter-pg`). Schema has 40+ models in `prisma/schema.prisma`.
 
 **Server actions**: All Prisma queries live in `src/server/{module}/actions.ts`. Pages call these directly — no separate REST API layer. Special files: `inventory/fifo.ts` (FIFO cost algorithm), `reports/excel.ts` (ExcelJS export).
 
