@@ -15,10 +15,16 @@
 
 ---
 
+> [!WARNING]
+> **Projeto sem manutenção desde dezembro de 2026.** Não haverá novas versões nem correções de segurança, e issues e PRs não serão respondidos.
+> A licença MIT permite fazer um fork e continuar. Se for usar, atualize as dependências antes.
+>
+> ***Unmaintained since December 2026.** There will be no new versions or security fixes, and issues and pull requests will not be answered.
+> The MIT licence lets you fork it and carry on. If you use it, update the dependencies first.*
+
 > [!NOTE]
 > This is a fork of [datnp1003/pos-fnb](https://github.com/datnp1003/pos-fnb). It moves the database from SQLite to PostgreSQL and adds
-> versioned migrations, Docker Compose, tests, CI and Portuguese. Problems with this version go in
-> [this fork's issues](https://github.com/izkprt/pos-fnb/issues).
+> versioned migrations, Docker Compose, tests, CI and Portuguese.
 
 ## ✨ What is POS-F&B?
 
@@ -244,20 +250,8 @@ Coverage gates are set to 80% for statements, branches, functions and lines in `
 
 ## 🤝 Contributing
 
-Contributions are welcome! Here's how:
-
-1. Fork [izkprt/pos-fnb](https://github.com/izkprt/pos-fnb)
-2. Create a branch: `git checkout -b feature/amazing-feature`
-3. Run `npm run lint` and `npx vitest run`
-4. Commit: `git commit -m "Add amazing feature"`
-5. Push: `git push origin feature/amazing-feature`
-6. Open a Pull Request against `izkprt/pos-fnb` (GitHub suggests the original repository by default)
-
-### What we need help with
-- Translations for more languages
-- Payment gateway integrations (VNPay, Stripe, PayPal)
-- Receipt printer ESC/POS protocol improvements
-- E2E tests and broader client-component unit coverage
+This fork is unmaintained, so issues and pull requests here will not be answered. To contribute, go to the original project,
+[datnp1003/pos-fnb](https://github.com/datnp1003/pos-fnb), or carry on in your own fork (MIT). Before each change, run `npm run lint` and `npx vitest run`.
 
 ---
 
