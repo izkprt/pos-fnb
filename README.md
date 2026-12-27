@@ -9,11 +9,16 @@
   <img src="https://img.shields.io/badge/version-1.2.0-blue" alt="Version 1.2.0" />
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" />
   <img src="https://img.shields.io/badge/Next.js-16-black" alt="Next.js 16" />
-  <img src="https://img.shields.io/badge/Prisma-SQLite-blue" alt="Prisma + SQLite" />
-  <img src="https://img.shields.io/badge/i18n-5%20languages-orange" alt="5 languages" />
+  <img src="https://img.shields.io/badge/Prisma-PostgreSQL-blue" alt="Prisma + PostgreSQL" />
+  <img src="https://img.shields.io/badge/i18n-6%20languages-orange" alt="6 languages" />
 </p>
 
 ---
+
+> [!NOTE]
+> This is a fork of [datnp1003/pos-fnb](https://github.com/datnp1003/pos-fnb). It moves the database from SQLite to PostgreSQL and adds
+> versioned migrations, Docker Compose, tests, CI and Portuguese. Problems with this version go in
+> [this fork's issues](https://github.com/izkprt/pos-fnb/issues).
 
 ## ✨ What is POS-F&B?
 
@@ -69,7 +74,7 @@ POS-F&B is a **complete restaurant management system** built with Next.js. It ha
 - **Separate ORDER vs BILL templates** — kitchen tickets show only items×qty (no money); bills show full header/footer with prices
 
 ### 🌐 Multi-Language (i18n)
-- 🇻🇳 Tiếng Việt | 🇬🇧 English | 🇨🇳 中文 | 🇰🇷 한국어 | 🇯🇵 日本語
+- 🇻🇳 Tiếng Việt | 🇬🇧 English | 🇨🇳 中文 | 🇰🇷 한국어 | 🇯🇵 日本語 | 🇧🇷 Português
 - Switch language from header or login page
 - LocalStorage persistence
 
@@ -90,7 +95,7 @@ POS-F&B is a **complete restaurant management system** built with Next.js. It ha
 |-------|-----------|
 | **Framework** | [Next.js 16](https://nextjs.org/) (App Router, Turbopack) |
 | **Language** | TypeScript |
-| **Database** | SQLite via [Prisma](https://www.prisma.io/) |
+| **Database** | PostgreSQL via [Prisma](https://www.prisma.io/) |
 | **Auth** | [NextAuth.js](https://next-auth.js.org/) v5 (Credentials) |
 | **UI** | [shadcn/ui](https://ui.shadcn.com/) + Tailwind CSS |
 | **Icons** | [Lucide](https://lucide.dev/) |
@@ -98,7 +103,7 @@ POS-F&B is a **complete restaurant management system** built with Next.js. It ha
 | **PDF/Screenshots** | Puppeteer |
 | **Charts** | Recharts |
 | **Toast** | Sonner |
-| **i18n** | Custom context + provider (5 languages) |
+| **i18n** | Custom context + provider (6 languages) |
 | **Printing** | TCP sockets (server) / Web Bluetooth API (client) |
 | **Package Manager** | npm |
 
@@ -107,26 +112,32 @@ POS-F&B is a **complete restaurant management system** built with Next.js. It ha
 ## 📦 Quick Start
 
 ### Prerequisites
-- **Node.js** 20+ and **npm**
+- **Docker** with Compose for the shortest path ([Docker](#docker)), or
+- **Node.js** 24 (the version CI uses), **npm** and a **PostgreSQL** database
 
 ### 1. Clone & Install
 ```bash
-git clone https://github.com/datnguyen/pos-fnb.git
+git clone https://github.com/izkprt/pos-fnb.git
 cd pos-fnb
 npm install
 ```
 
 ### 2. Environment Setup
 ```bash
-cp .env.example .env.local
-# Edit .env.local with your values:
-#   AUTH_SECRET = any random string (openssl rand -base64 32)
-#   AUTH_URL   = http://localhost:3000
+cp .env.example .env
+# Edit .env with your values:
+#   AUTH_SECRET       = any random string (openssl rand -base64 32)
+#   AUTH_URL          = http://localhost:3000
+#   POSTGRES_PASSWORD = the database password
+#   DATABASE_URL      = same password; outside Docker, use host `localhost` instead of `db`
 ```
 
 ### 3. Database Setup
-Requires PostgreSQL and `DATABASE_URL` in your environment.
+The Prisma CLI does not read `.env` in this project, so load it into the shell first (bash/zsh).
 ```bash
+docker compose up -d db     # or use your own PostgreSQL
+set -a; . ./.env; set +a
+npx prisma generate         # Generate the Prisma client
 npx prisma migrate deploy   # Apply the committed migrations
 npx prisma db seed          # Creates default admin account + sample data
 ```
@@ -190,7 +201,7 @@ pos-fnb/
 │   │       ├── reports/      # 5 report types + Excel export
 │   │       └── settings/     # 20+ config pages
 │   ├── server/              # Server actions (Prisma queries)
-│   ├── i18n/                # 5-language dictionaries
+│   ├── i18n/                # 6-language dictionaries
 │   ├── hooks/               # React hooks (useBluetoothPrinter)
 │   ├── components/ui/       # shadcn/ui components
 │   └── lib/                 # Utilities (db, auth, utils)
@@ -203,7 +214,7 @@ pos-fnb/
 
 ## 🌍 Internationalization
 
-POS-F&B supports 5 languages out of the box:
+POS-F&B supports 6 languages out of the box:
 
 | Language | Code | Coverage |
 |----------|------|----------|
@@ -212,6 +223,7 @@ POS-F&B supports 5 languages out of the box:
 | 🇨🇳 中文 | `zh` | 100% |
 | 🇰🇷 한국어 | `ko` | 100% |
 | 🇯🇵 日本語 | `ja` | 100% |
+| 🇧🇷 Português | `pt` | see `src/i18n/pt.ts` |
 
 To add a new language: copy `src/i18n/vi.ts` → translate values → register in `src/i18n/dictionaries.ts`.
 
@@ -234,11 +246,12 @@ Coverage gates are set to 80% for statements, branches, functions and lines in `
 
 Contributions are welcome! Here's how:
 
-1. Fork the repo
+1. Fork [izkprt/pos-fnb](https://github.com/izkprt/pos-fnb)
 2. Create a branch: `git checkout -b feature/amazing-feature`
-3. Commit: `git commit -m "Add amazing feature"`
-4. Push: `git push origin feature/amazing-feature`
-5. Open a Pull Request
+3. Run `npm run lint` and `npx vitest run`
+4. Commit: `git commit -m "Add amazing feature"`
+5. Push: `git push origin feature/amazing-feature`
+6. Open a Pull Request against `izkprt/pos-fnb` (GitHub suggests the original repository by default)
 
 ### What we need help with
 - Translations for more languages
